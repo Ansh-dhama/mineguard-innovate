@@ -1,36 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* MineGuard Design System - Professional Mining Safety Dashboard */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core Mining Safety Theme */
+    --background: 220 15% 97%;
+    --foreground: 220 25% 15%;
+    
+    /* Safety Color System */
+    --safety-blue: 210 85% 45%;
+    --safety-blue-light: 210 85% 65%;
+    --safety-orange: 25 95% 55%;
+    --safety-orange-light: 25 95% 75%;
+    --warning-red: 0 85% 55%;
+    --warning-red-light: 0 85% 75%;
+    --success-green: 140 85% 45%;
+    --success-green-light: 140 85% 65%;
+    
+    /* Underground Gradient System */
+    --gradient-surface: linear-gradient(135deg, hsl(var(--safety-blue)) 0%, hsl(var(--safety-blue-light)) 100%);
+    --gradient-underground: linear-gradient(135deg, hsl(220 25% 25%) 0%, hsl(220 25% 15%) 100%);
+    --gradient-danger: linear-gradient(135deg, hsl(var(--warning-red)) 0%, hsl(var(--safety-orange)) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    
+    /* Worker Mode High Contrast */
+    --worker-bg: 220 25% 8%;
+    --worker-fg: 45 100% 85%;
+    --worker-accent: 25 100% 60%;
+    --worker-border: 45 80% 70%;
 
-    --card: 0 0% 100%;
+    --card: 220 15% 100%;
     --card-foreground: 222.2 84% 4.9%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: var(--safety-blue);
+    --primary-foreground: 220 15% 98%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 25% 15%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 15% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: var(--safety-orange);
+    --accent-foreground: 220 25% 15%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: var(--warning-red);
+    --destructive-foreground: 220 15% 98%;
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
@@ -56,26 +78,26 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 220 25% 8%;
+    --foreground: 220 15% 95%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 220 25% 12%;
+    --card-foreground: 220 15% 95%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 25% 12%;
+    --popover-foreground: 220 15% 95%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: var(--safety-blue-light);
+    --primary-foreground: 220 25% 8%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 220 25% 18%;
+    --secondary-foreground: 220 15% 95%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 220 25% 15%;
+    --muted-foreground: 220 15% 65%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: var(--safety-orange-light);
+    --accent-foreground: 220 25% 8%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
@@ -101,5 +123,68 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
   }
+}
+
+/* Worker Mode Styles */
+.worker-mode {
+  --primary: var(--worker-accent);
+  --primary-foreground: var(--worker-bg);
+  --background: var(--worker-bg);
+  --foreground: var(--worker-fg);
+  --card: var(--worker-bg);
+  --card-foreground: var(--worker-fg);
+  --border: var(--worker-border);
+}
+
+.worker-mode .worker-button {
+  @apply text-2xl py-6 px-8 font-bold border-4 border-amber-400;
+  min-height: 4rem;
+}
+
+/* Glass Morphism Effects */
+.glass {
+  backdrop-filter: blur(12px);
+  background: var(--gradient-glass);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Mining Safety Gradients */
+.gradient-surface {
+  background: var(--gradient-surface);
+}
+
+.gradient-underground {
+  background: var(--gradient-underground);
+}
+
+.gradient-danger {
+  background: var(--gradient-danger);
+}
+
+/* Animations */
+@keyframes pulse-danger {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.pulse-danger {
+  animation: pulse-danger 2s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slide-up 0.3s ease-out;
+}
 }
